@@ -111,3 +111,21 @@ see `monitoring.sh` file
 ```shell
   apt install sysstat # because top is not reliable when using a single run
 ```
+
+### crontab
+move the script to `/usr/local/bin/monitoring.sh` for example
+
+then 
+```shell
+  crontab -e # as root
+```
+
+add a line to run the script every 10 minutes
+```shell
+  */10 * * * * /usr/local/bin/monitoring.sh
+```
+
+```shell
+  systemctl enable cron
+  systemctl start cron
+```

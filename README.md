@@ -55,12 +55,17 @@ set default password reset policy for new users
 
 ### /etc/security/pwquality.conf
 used to password complexity
+
+```shell
+  apt install libpam-pwquality
+```
+
 - `minlen`: minimum length
 - `dcredit`: digits required
 - `ucredit`: uppercase required
 - `lcredit`: lowercase required
 - `maxrepeat`: max consecutive identical character
-- `reject_userpass`: no username in password
+- `usercheck`: no username in password
 - `difok`: number of characters different from last password
 
 ### /etc/pam.d/common-password
@@ -68,7 +73,7 @@ apply policy to all users
 
 also allows to set max number of retries
 ```
-  password requisite pam_pwquality.so retry=3
+  password requisite pam_pwquality.so
 ```
 
 ## 5. sudo configuration

@@ -1,6 +1,12 @@
 # Born2beroot
 for debian
 
+to get root
+
+```shell
+  su -
+```
+
 ## 1. sshd config
 
 ### /etc/ssh/sshd_config
@@ -10,6 +16,8 @@ ssh server settings
   Port 4242          # port
   PermitRootLogin no # disallow root
 ```
+
+forward port via virtualbox settings
 
 ## 2. ufw
 firewall stuff
@@ -23,7 +31,11 @@ firewall stuff
   ufw status verbose         # check stuff
 ```
 
-## 3. password policy
+## 3. hostname
+
+change `/etc/hostname` and the value in `/etc/hosts`
+
+## 4. password policy
 
 ### chage
 set password aging for a specific user that already exists
@@ -58,3 +70,38 @@ also allows to set max number of retries
 ```
   password requisite pam_pwquality.so retry=3
 ```
+
+## 5. sudo configuration
+
+```shell
+  apt install sudo
+```
+
+### /etc/sudoers
+limit tries, set oopsie message, log stuff, require tty, secure paths
+
+```shell
+  mkdir -p /var/log/sudo
+  chown -R root:root /var/log/sudo
+  chmod -R 700 /var/log/sudo
+```
+
+```shell
+  Defaults passwd_tries=<number>       # amount of retries allowed
+  Defaults badpass_message="<message>" # set bad password message
+  Defaults log_input,log_output        # enable logging of IO
+  Defaults iolog_dir=/var/log/sudo     # log to this dir
+  Defaults requiretty                  # only allow sudo from TTY
+  Defaults secure_path="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/snap/bin"
+```
+
+## 6. groups
+set groups for the user
+
+```shell
+  usermod -a -G sudo <username>
+  groupadd user42
+  usermod -a -G user42 <username>
+```
+
+## 6. monitoring.sh

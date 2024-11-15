@@ -104,4 +104,5 @@ set groups for the user
   usermod -a -G user42 <username>
 ```
 
-## 6. monitoring.sh
+## 7. monitoring.sh
+see `monitoring.sh` file

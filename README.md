@@ -136,3 +136,74 @@ add a line to run the script every 10 minutes
   systemctl enable cron
   systemctl start cron
 ```
+
+## 8. bonus
+
+### partition schema
+i truly recommend doing this on install, 
+if you want to do this on an already installed system
+i highly recommend some knowledge of how to mount back into
+your install from a liveiso and chroot into it to fix things
+(because for me everything that could've gone wrong went wrong)
+
+heres what i used mainly
+- rename volume https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/6/html/logical_volume_manager_administration/lv_rename#LV_rename
+- rename volume group https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/6/html/logical_volume_manager_administration/vg_rename
+- more on rename volume group https://askubuntu.com/a/1497791
+- change ordering https://blog.stigok.com/2020/11/28/change-lvm-partition-lv-order-lvchange.html
+- look up how to resize your home and use the free space to create the extra partitions
+- be ready to chroot from a liveiso when stuff goes wrong
+- or just do it at install time, save yourself the hassle
+
+### wordpress
+
+#### lighttpd
+```shell
+  apt install lighttpd
+  systemctl enable lighttpd
+  systemctl start lighttpd
+  ufw allow 80
+  $EDITOR /etc/lighttpd/lighttpd.conf # server.document-root change that to /srv/...
+  systemctl restart lighttpd
+```
+
+### mariadb
+```shell
+  apt install mariadb-server
+  systemctl enable mariadb
+  systemctl start mariadb
+  mysql_secure_installation # [enter] n y y y y y
+  mysql
+  # CREATE DATABASE wordpress;
+  # GRANT ALL PRIVILEGES on wordpress.* TO 'username'@'localhost' IDENTIFIED BY 'password';
+  # FLUSH PRIVILEGES;
+  # EXIT;
+```
+
+### php
+```shell
+  apt install php php-fpm php-mysql php-cgi
+  systemctl stop apache2
+  systemctl disable apache2
+  apt remove apache2
+  apt autoremove
+  $EDITOR /etc/php/8.2/fpm/php.ini # uncomment the line ;cgi.fix_pathinfo=1
+  lighttpd-enable-mod fastcgi 
+  lighttpd-enable-mod fastcgi-php
+  systemctl restart lighttpd
+```
+
+### wordpress
+```shell
+  mkdir -p /srv/www/html
+  cd /srv/www/html
+  wget https://wordpress.org/latest.tar.gz
+  tar -xvzf latest.tar.gz
+  rm latest.tar.gz
+  mv wordpress/* .
+  rm -rf wordpress
+  chown -R www-data:www-data /srv/www
+  chmod -R u=rwx,g=rx,o=rx /srv/www
+  systemctl restart lighttpd
+```
+done, don't forget to forward vm:80 to host:something

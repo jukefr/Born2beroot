@@ -53,7 +53,7 @@ set default password reset policy for new users
 - `PASS_MIN_DAYS`: how many days before it can be changed again
 - `PASS_WARN_AGE`: how many days should be warned before need to change
 
-### /etc/security/pwquality.conf
+### pwquality
 used to password complexity
 
 ```shell
@@ -69,12 +69,14 @@ used to password complexity
 - `difok`: number of characters different from last password
 
 ### /etc/pam.d/common-password
-apply policy to all users
+apply policy
+```
+  password	requisite			pam_pwquality.so minlen=10 dcredit=-1 ucredit=-1 lcredit=-1 maxrepeat=3 usercheck=1 enforce_for_root
+  password	[success=1 default=ignore]	pam_succeed_if.so user = root
+  password	requisite			pam_pwquality.so minlen=10 dcredit=-1 ucredit=-1 lcredit=-1 maxrepeat=3 usercheck=1 difok=7
+```
 
-also allows to set max number of retries
-```
-  password requisite pam_pwquality.so
-```
+the second line will make it so that the third line is skipped for root, which contains the difok 
 
 ## 5. sudo configuration
 

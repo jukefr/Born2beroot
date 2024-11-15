@@ -106,3 +106,8 @@ set groups for the user
 
 ## 7. monitoring.sh
 see `monitoring.sh` file
+
+### dependencies
+```shell
+  apt install sysstat # because top is not reliable when using a single run
+```

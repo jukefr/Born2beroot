@@ -25,11 +25,15 @@ firewall stuff
 ```shell
   apt install ufw            # install ufw
   ufw default deny incoming  # deny all incoming by default
-  ufw default allow outgoing # allow all outgoing by default
+  ufw default deny outgoing  # deny all outgoing by default (do this once you are done with everything)
   ufw allow 4242             # allow port 4242
   ufw enable                 # enable the firewall
   ufw status verbose         # check stuff
 ```
+
+### a. static ip
+to not have the dhclient take up a port (and possibly be wrong as per the subject) you need to set
+your network interface to a static ip instead of dhcp google how to do that (hint `/etc/network/interfaces`)
 
 ## 3. hostname
 

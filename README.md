@@ -139,7 +139,7 @@ add a line to run the script every 10 minutes
 
 ## 8. bonus
 
-### partition schema
+### a. partition schema
 i truly recommend doing this on install, 
 if you want to do this on an already installed system
 i highly recommend some knowledge of how to mount back into
@@ -155,9 +155,9 @@ heres what i used mainly
 - be ready to chroot from a liveiso when stuff goes wrong
 - or just do it at install time, save yourself the hassle
 
-### wordpress
+### b. wordpress
 
-#### lighttpd
+#### i. lighttpd
 ```shell
   apt install lighttpd
   systemctl enable lighttpd
@@ -167,7 +167,7 @@ heres what i used mainly
   systemctl restart lighttpd
 ```
 
-### mariadb
+#### ii. mariadb
 ```shell
   apt install mariadb-server
   systemctl enable mariadb
@@ -180,7 +180,7 @@ heres what i used mainly
   # EXIT;
 ```
 
-### php
+#### iii. php
 ```shell
   apt install php php-fpm php-mysql php-cgi
   systemctl stop apache2
@@ -193,7 +193,7 @@ heres what i used mainly
   systemctl restart lighttpd
 ```
 
-### wordpress
+#### iv. wordpress
 ```shell
   mkdir -p /srv/www/html
   cd /srv/www/html
@@ -206,4 +206,13 @@ heres what i used mainly
   chmod -R u=rwx,g=rx,o=rx /srv/www
   systemctl restart lighttpd
 ```
-done, don't forget to forward vm:80 to host:something
+done, don't forget to forward vm:80 to host:8080
+then go to http://localhost:8080
+
+### c. extra service (phpmyadmin)
+```shell
+  apt install phpmyadmin # just follow what the installation says
+```
+install might go wrong i just did this https://unix.stackexchange.com/a/604622 then reinstalled and it worked
+
+then go to http://localhost:8080/phpmyadmin

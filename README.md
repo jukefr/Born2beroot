@@ -133,7 +133,7 @@ then
 
 add a line to run the script every 10 minutes
 ```shell
-  */10 * * * * /usr/local/bin/monitoring.sh
+  */10 * * * * /usr/local/bin/monitoring.sh | wall -n
 ```
 
 ```shell
@@ -213,10 +213,8 @@ heres what i used mainly
 done, don't forget to forward vm:80 to host:8080
 then go to http://localhost:8080
 
-### c. extra service (phpmyadmin)
+### c. extra service (fail2ban)
 ```shell
-  apt install phpmyadmin # just follow what the installation says
+  apt install fail2ban
 ```
-install might go wrong i just did this https://unix.stackexchange.com/a/604622 then reinstalled and it worked
-
-then go to http://localhost:8080/phpmyadmin
+https://www.digitalocean.com/community/tutorials/how-to-protect-ssh-with-fail2ban-on-ubuntu-20-04

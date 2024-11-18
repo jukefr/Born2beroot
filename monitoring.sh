@@ -50,4 +50,4 @@ output=$(cat <<EOF
 EOF
 )
 
-echo "$output" | wall
+echo "$output"

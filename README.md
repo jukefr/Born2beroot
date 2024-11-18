@@ -35,6 +35,14 @@ firewall stuff
 to not have the dhclient take up a port (and possibly be wrong as per the subject) you need to set
 your network interface to a static ip instead of dhcp google how to do that (hint `/etc/network/interfaces`)
 
+```shell
+  ip addr
+  ip route
+  # these two will tell you all you need to know
+```
+
+- https://www.cyberciti.biz/faq/setting-up-an-network-interfaces-file/
+
 ## 3. hostname
 
 change `/etc/hostname` and the value in `/etc/hosts`

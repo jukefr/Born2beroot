@@ -217,4 +217,5 @@ then go to http://localhost:8080
 ```shell
   apt install fail2ban
 ```
-https://www.digitalocean.com/community/tutorials/how-to-protect-ssh-with-fail2ban-on-ubuntu-20-04
+- https://www.digitalocean.com/community/tutorials/how-to-protect-ssh-with-fail2ban-on-ubuntu-20-04
+- https://github.com/fail2ban/fail2ban/issues/3292#issuecomment-1142503461

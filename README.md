@@ -45,7 +45,7 @@ your network interface to a static ip instead of dhcp google how to do that (hin
 
 ## 3. hostname
 
-change `/etc/hostname` and the value in `/etc/hosts`
+change `sudo hostnamectl set-hostname <hostname>` and the value in `/etc/hosts`
 
 ## 4. password policy
 

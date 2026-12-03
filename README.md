@@ -1,5 +1,6 @@
 # Born2beroot
-for debian
+
+42 school Born2beroot Debian server hardening notes and the [`monitoring.sh`](./monitoring.sh) system status script.
 
 ![42](https://img.shields.io/badge/42-School-000000?style=flat-square&logo=42&logoColor=white)
 ![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white)
@@ -7,10 +8,16 @@ for debian
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](https://github.com/jukefr/Born2beroot/blob/master/LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Support-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/cmoswipe)
 
-to get root
+## Monitoring script
+
+[`monitoring.sh`](./monitoring.sh) collects architecture, physical/virtual CPU counts, RAM and disk usage, CPU load via `mpstat`, last boot time, LVM status, active TCP connections, logged-in users, IP/MAC address, and sudo command count for scheduled `wall` broadcasts.
+
+## Debian setup notes
+
+Switch to root before running the commands below:
 
 ```shell
-  su -
+su -
 ```
 
 ## 1. sshd config
@@ -235,3 +242,7 @@ then go to http://localhost:8080
 ```
 - https://www.digitalocean.com/community/tutorials/how-to-protect-ssh-with-fail2ban-on-ubuntu-20-04
 - https://github.com/fail2ban/fail2ban/issues/3292#issuecomment-1142503461
+
+## License
+
+GPL-3.0-or-later. See [LICENSE](./LICENSE).
